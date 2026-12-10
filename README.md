@@ -5,11 +5,29 @@ Source code lives in the private repo `barba-productions/vessel-motion-p4`.
 
 ## Layout
 
-- `stable/manifest.json` — update manifest read by the device
-  (Settings → FIRMWARE → UPDATE)
-- `stable/vessel_motion_p4.bin` — firmware application image
+- `wifi/manifest.json` — Wi-Fi-enabled channel for protected OTA clients
+- `wifi/vessel_motion_p4-<version>-<sha256>.bin` — versioned application image
+- `radio-off/` — separate channel for protected radio-disabled clients, when published
 
-## Manifest schema (v1)
+- `stable/manifest.json` and `stable/vessel_motion_p4.bin` — legacy 1.0.5
+  channel, retained unchanged for older firmware
+
+The channels are not interchangeable. Older firmware uses `stable` and does
+not enforce the new protection checks. Install protected firmware over USB
+before relying on upgrade-only or channel validation. A device already labelled
+1.1.0 must also be flashed over USB to install this corrected 1.1.0 build.
+
+## Protected manifest schema (v2)
+
+In addition to product, architecture, version, size, SHA-256 and binary URL,
+schema 2 contains a `channel` and a `webAssets` object. The latter lists exact
+SHA-256 hashes for seven critical web files; all must match the installed web
+partition before OTA proceeds. This is a conservative exact-match check, not
+proof that every web file is present. Web assets are not installed by OTA.
+Stage the appropriate assets separately and confirm they work with the running
+firmware before updating. SHA-256 detects corruption but is not a signature.
+
+## Legacy manifest schema (v1)
 
 ```json
 {
@@ -31,10 +49,10 @@ Run from the main project workspace:
 powershell -NoProfile -ExecutionPolicy Bypass -File release_ota.ps1 -Version x.y.z
 ```
 
-The script bumps the version in `main/globals.h`, builds, copies the binary
-here, regenerates the manifest, commits and pushes this repo.
-Web dashboard assets are not part of OTA — they are staged over HTTP by
-`upload_web.ps1` (the fire-button post-flash task runs it automatically).
+Set the version and wireless policy in `main/globals.h` first. The script builds
+and prepares the matching local channel; it never commits or pushes. Validate
+the release and publish this repository separately. It leaves `stable` alone.
+Web dashboard assets are staged over HTTP by `upload_web.ps1`.
 
 ## Stable 1.0.5
 
