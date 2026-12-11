@@ -4,15 +4,15 @@
     "architecture":  "esp32p4",
     "channel":  "wifi",
     "version":  "1.1.0",
-    "size":  1234560,
-    "sha256":  "c0a028f3a70342659e2d42220d18324691aed7a7ea237c9572202daf5683f7f3",
-    "url":  "https://raw.githubusercontent.com/barba-productions/vessel-motion-p4-OTA/main/wifi/vessel_motion_p4-1.1.0-c0a028f3a70342659e2d42220d18324691aed7a7ea237c9572202daf5683f7f3.bin",
+    "size":  1234656,
+    "sha256":  "1261fcd8320215f0000ec655b26fad833a75007d758b49249f6ea0a2ee8d0141",
+    "url":  "https://raw.githubusercontent.com/barba-productions/vessel-motion-p4-OTA/main/wifi/vessel_motion_p4-1.1.0-1261fcd8320215f0000ec655b26fad833a75007d758b49249f6ea0a2ee8d0141.bin",
     "webAssets":  {
                       "index.html":  "2d7c06b2be13724cb3a3d4f36a3c423a45a6a641570ca983a4477cc1022baa1c",
                       "app.js":  "c8e5a458305fe19681e2263fa7641d9b634aa3a149c7f3bcc141da70769d828e",
                       "app.css":  "8775ccb02ee35f15dc92bfa8176d5c9e7096ac97ccb07358f1a2e33ae401c9c5",
                       "dashboard.css":  "96ff1325bea13ecc128ec5bdb0d0e6f041cfd383d987d16c0252b4c2c8a273c5",
-                      "settings.html":  "20bcec31d5257260563dce2edabf802635e298062300b98646ca671ac751b0d0",
+                      "settings.html":  "53f07d4eec5d811f4df04476fe7f96765ae648e0a8eca7e9fab594f2f2cbf515",
                       "settings-pi.js":  "33cc9c5d4cc9004d5be88428ab00a4e0d495ce7e3536cd3ddf21b71e6a1b6934",
                       "_header.html":  "d3ec24b0005ef0230512be1aef1b3e118da4865a5be48e178b1b6b1fe9328a7d"
                   }

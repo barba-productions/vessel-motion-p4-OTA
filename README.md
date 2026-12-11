@@ -19,6 +19,13 @@ before relying on upgrade-only or channel validation. A device already labelled
 
 ## Protected manifest schema (v2)
 
+The current Wi-Fi 1.1.0 revision adds MPU-6500-compatible identity `0x70`
+support and factory defaults of fullscreen HIDE, reload on tab NO, blank
+product name and Roboto. It fixes the Settings/Advanced product-name header.
+Existing saved settings and per-device calibration are preserved. Calibrate
+each unit separately; calibration is not part of the application image.
+Earlier builds also labelled 1.1.0 need USB flashing, not OTA reinstallation.
+
 In addition to product, architecture, version, size, SHA-256 and binary URL,
 schema 2 contains a `channel` and a `webAssets` object. The latter lists exact
 SHA-256 hashes for seven critical web files; all must match the installed web
